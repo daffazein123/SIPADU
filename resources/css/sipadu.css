@@ -1533,7 +1533,7 @@ body.sipadu-app {
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 0.875rem; Replace All
+    font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.32;
     color: var(--sipadu-text);

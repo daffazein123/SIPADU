@@ -62,7 +62,7 @@
 
         /*
         |--------------------------------------------------------------------------
-        | Authentication logo Replace All
+        | Authentication logo
         |--------------------------------------------------------------------------
         */
 
@@ -90,15 +90,13 @@
         |
         */
 
- Replace All
+
     'usermenu_enabled' => true,
     'usermenu_header' => true,
     'usermenu_header_class' => 'text-bg-primary',
     'usermenu_image' => false,
     'usermenu_desc' => true,
     'usermenu_profile_url' => false,
-
-
         /*
         |--------------------------------------------------------------------------
         | Layout
@@ -127,7 +125,7 @@
         |
         */
 
- Replace All
+
     'footer_left' => 'Copyright &copy; '.date('Y').' <strong>SIPADU</strong> &ndash; Sistem Pengarsipan Dokumen Perencanaan.',
     'footer_right' => 'Bagian Perencanaan &middot; Disdukcapil Kab. Subang',
 

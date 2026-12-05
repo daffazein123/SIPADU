@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
- Replace All
+
 public function up(): void
 {
     Schema::create('categories', function (Blueprint $table) {

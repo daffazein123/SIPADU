@@ -11,7 +11,6 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/adminlte.css',
                 'resources/js/adminlte.js',],
- Replace All
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {

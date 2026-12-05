@@ -186,6 +186,25 @@ SIPADU dikembangkan untuk mendukung pengelolaan arsip dokumen perencanaan melalu
 ## 👨‍💻 Pengembang
 
 Dikembangkan sebagai proyek magang mahasiswa Program Studi Sistem Informasi, Universitas Subang.
+## Screenshot Aplikasi
+
+### 1. Login
+![Login](docs/screenshots/Login.png)
+
+### 2. Dashboard
+![Dashboard](docs/screenshots/Dashboard.png)
+
+### 3. Arsip Dokumen
+![Arsip](docs/screenshots/Arsip.png)
+
+### 4. Kategori Dokumen
+![Kategori](docs/screenshots/Kategori.png)
+
+### 5. Laporan
+![Laporan](docs/screenshots/Laporan.png)
+
+### 6. Log Aktivitas
+![Aktivitas](docs/screenshots/Aktivitas.png)
 
 ---
 
