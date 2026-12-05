@@ -1,0 +1,32 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@rolldown/pluginutils": "^1.1.1",
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@popperjs/core": "^2.11.8",
+        "admin-lte": "^4.10.2",
+        "bootstrap": "^5.3.9",
+        "bootstrap-icons": "^1.13.2",
+        "chart.js": "^4.6.1",
+        "fullcalendar": "^6.1.22",
+        "jsvectormap": "^1.7.0",
+        "overlayscrollbars": "^2.17.1",
+        "sass": "^1.108.2",
+        "sortablejs": "^1.15.7"
+    }
+}

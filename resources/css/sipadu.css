@@ -1,0 +1,1752 @@
+/* ==========================================================================
+   SIPADU Design System — Modern Enterprise Navy Blue & White (Phase 1)
+   ========================================================================== */
+
+:root {
+    --sipadu-navy-950: #081626;
+    --sipadu-navy-deep: #0b1e33;
+    --sipadu-navy: #0f2942;
+    --sipadu-navy-700: #163a5f;
+    --sipadu-navy-hover: #1b436b;
+    --sipadu-navy-soft: #eef3f9;
+    --sipadu-navy-border: #d5e0ec;
+    --sipadu-accent: #0ea5e9;
+    --sipadu-accent-soft: #38bdf8;
+    --sipadu-surface: #ffffff;
+    --sipadu-surface-subtle: #f8fafc;
+    --sipadu-canvas: #f4f6fa;
+    --sipadu-border: #e2e8f0;
+    --sipadu-border-strong: #cbd5e1;
+    --sipadu-text: #0f172a;
+    --sipadu-text-secondary: #334155;
+    --sipadu-muted: #64748b;
+    --sipadu-header-height: 64px;
+    --sipadu-radius-lg: 0.875rem;
+    --sipadu-radius: 0.75rem;
+    --sipadu-radius-sm: 0.5rem;
+    --sipadu-shadow-xs: 0 1px 2px rgba(11, 30, 51, 0.04);
+    --sipadu-shadow-sm: 0 4px 12px -2px rgba(11, 30, 51, 0.06), 0 1px 3px rgba(11, 30, 51, 0.04);
+    --sipadu-shadow-md: 0 12px 28px -6px rgba(11, 30, 51, 0.12), 0 4px 10px -4px rgba(11, 30, 51, 0.06);
+}
+
+/* Base typography, tokens & canvas */
+body.sipadu-app {
+    --lte-sidebar-width: 260px;
+    --bs-primary: var(--sipadu-navy);
+    --bs-primary-rgb: 15, 41, 66;
+    --bs-link-color: var(--sipadu-navy);
+    --bs-link-hover-color: var(--sipadu-navy-hover);
+    --bs-border-color: var(--sipadu-border);
+    --bs-body-font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --bs-body-color: var(--sipadu-text);
+    --bs-body-bg: var(--sipadu-canvas);
+
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--sipadu-text);
+    background-color: var(--sipadu-canvas) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.sipadu-app .app-main {
+    background-color: var(--sipadu-canvas);
+}
+
+.sipadu-app .app-content-header {
+    padding: 1.35rem 1.25rem 0.9rem;
+}
+
+.sipadu-app .app-content {
+    padding: 0 1.25rem 1.75rem;
+}
+
+.sipadu-app .app-content-header h1 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--sipadu-navy);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.sipadu-app .tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Sidebar — Deep Navy Enterprise Rail
+   ========================================================================== */
+.sipadu-app .app-sidebar {
+    --lte-sidebar-color: rgba(241, 245, 249, 0.84);
+    --lte-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+    --lte-sidebar-hover-color: #ffffff;
+    --lte-sidebar-menu-active-bg: rgba(255, 255, 255, 0.14);
+    --lte-sidebar-menu-active-color: #ffffff;
+    --lte-sidebar-header-color: rgba(226, 232, 240, 0.52);
+
+    background: linear-gradient(180deg, var(--sipadu-navy-deep) 0%, var(--sipadu-navy) 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 4px 0 24px -12px rgba(8, 22, 38, 0.35);
+}
+
+.sipadu-app .app-sidebar .sidebar-brand {
+    height: var(--sipadu-header-height);
+    min-height: var(--sipadu-header-height);
+    padding: 0 1rem;
+    justify-content: flex-start;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: rgba(8, 22, 38, 0.25);
+}
+
+.sipadu-app .sipadu-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-decoration: none;
+}
+
+.sipadu-app .sipadu-brand-logo-box {
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding:0px;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+}
+
+.sipadu-app .sipadu-brand-link:hover .sipadu-brand-logo-box {
+    transform: translateY(-1px);
+}
+
+.sipadu-app .sipadu-brand-logo {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    float: none !important;
+    margin: 0 !important;
+    object-fit: contain;
+    display: block;
+}
+
+.sipadu-app .sipadu-brand-text-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.15;
+    margin-left: 0 !important;
+    min-width: 0;
+}
+
+.sipadu-app .sipadu-brand-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+
+.sipadu-app .sipadu-brand-sub {
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: rgba(226, 232, 240, 0.72);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.sidebar-mini.sidebar-collapse .app-sidebar:not(:hover) .sidebar-brand {
+    padding: 0;
+    justify-content: center;
+}
+
+.sidebar-mini.sidebar-collapse .app-sidebar:not(:hover) .sipadu-brand-link {
+    justify-content: center;
+    gap: 0;
+}
+
+.sidebar-mini.sidebar-collapse .app-sidebar:not(:hover) .sipadu-brand-text-wrap,
+.sidebar-mini.sidebar-collapse .app-sidebar:not(:hover) .sipadu-sidebar-footer {
+    display: none;
+}
+
+.sipadu-app .app-sidebar .sidebar-wrapper {
+    padding: 0.75rem 0.75rem 1rem;
+}
+
+.sipadu-app .app-sidebar .nav-header {
+    font-size: 0.675rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(203, 213, 225, 0.55);
+    padding: 0.95rem 0.75rem 0.4rem;
+}
+
+.sipadu-app .app-sidebar .nav-header:first-child {
+    padding-top: 0.25rem;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.58rem 0.85rem;
+    border-radius: var(--sipadu-radius-sm);
+    margin: 0.14rem 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(241, 245, 249, 0.82);
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link .nav-icon {
+    font-size: 1.02rem;
+    width: 1.25rem;
+    text-align: center;
+    margin-right: 0;
+    opacity: 0.88;
+    transition: opacity 0.16s ease;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link p {
+    margin: 0;
+    line-height: 1.3;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link:hover .nav-icon {
+    opacity: 1;
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--sipadu-accent-soft), 0 2px 8px rgba(8, 22, 38, 0.22);
+}
+
+.sipadu-app .app-sidebar .sidebar-menu .nav-link.active .nav-icon {
+    color: var(--sipadu-accent-soft);
+    opacity: 1;
+}
+
+.sipadu-app .sipadu-sidebar-footer {
+    margin-top: auto;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(8, 22, 38, 0.22);
+}
+
+.sipadu-app .sipadu-sidebar-unit-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--sipadu-radius-sm);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: rgba(241, 245, 249, 0.86);
+}
+
+.sipadu-app .sipadu-sidebar-unit-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background-color: rgba(56, 189, 248, 0.14);
+    color: var(--sipadu-accent-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-sidebar-unit-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.sipadu-app .sipadu-sidebar-unit-sub {
+    font-size: 0.67rem;
+    color: rgba(203, 213, 225, 0.72);
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Navbar & User Menu — Crisp White Topbar
+   ========================================================================== */
+.sipadu-app .app-header.sipadu-navbar {
+    background-color: var(--sipadu-surface) !important;
+    border-bottom: 1px solid var(--sipadu-border);
+    box-shadow: 0 1px 3px rgba(11, 30, 51, 0.03);
+    min-height: var(--sipadu-header-height);
+    padding: 0.4rem 0.5rem;
+}
+
+.sipadu-app .sipadu-nav-toggle {
+    width: 38px;
+    height: 38px !important;
+    padding: 0;
+    border-radius: var(--sipadu-radius-sm);
+    color: var(--sipadu-navy);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sipadu-app .sipadu-nav-toggle:hover {
+    background-color: var(--sipadu-navy-soft);
+    border-color: var(--sipadu-navy-border);
+    color: var(--sipadu-navy);
+}
+
+.sipadu-app .sipadu-topbar-context {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    padding-left: 0.25rem;
+}
+
+.sipadu-app .sipadu-topbar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--sipadu-navy);
+    box-shadow: 0 0 0 3px var(--sipadu-navy-soft);
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-topbar-agency {
+    font-weight: 700;
+    color: var(--sipadu-navy);
+    letter-spacing: -0.01em;
+}
+
+.sipadu-app .sipadu-topbar-divider {
+    color: var(--sipadu-border-strong);
+    font-weight: 400;
+}
+
+.sipadu-app .sipadu-topbar-unit {
+    color: var(--sipadu-muted);
+    font-weight: 500;
+}
+
+.sipadu-app .sipadu-cmdk-trigger {
+    height: 36px;
+    padding: 0 0.75rem;
+    border-radius: var(--sipadu-radius-sm);
+    border: 1px solid var(--sipadu-border);
+    background-color: var(--sipadu-surface-subtle);
+    color: var(--sipadu-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.sipadu-app .sipadu-cmdk-trigger:hover {
+    background-color: var(--sipadu-navy-soft);
+    border-color: var(--sipadu-navy-border);
+    color: var(--sipadu-navy);
+}
+
+.sipadu-app .sipadu-cmdk-trigger kbd {
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    background-color: var(--sipadu-surface);
+    border: 1px solid var(--sipadu-border);
+    color: var(--sipadu-text-secondary);
+}
+
+.sipadu-app .sipadu-navbar-sep {
+    width: 1px;
+    height: 24px;
+    background-color: var(--sipadu-border);
+    margin: 0 0.15rem;
+}
+
+.sipadu-app .sipadu-quick-upload {
+    border-radius: var(--sipadu-radius-sm);
+    padding: 0.4rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.825rem;
+}
+
+.sipadu-app .sipadu-user-trigger {
+    padding: 0.25rem 0.55rem 0.25rem 0.35rem;
+    border-radius: var(--sipadu-radius-sm);
+    border: 1px solid transparent;
+    height: auto !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sipadu-app .sipadu-user-trigger:hover,
+.sipadu-app .sipadu-user-trigger[aria-expanded="true"] {
+    background-color: var(--sipadu-navy-soft);
+    border-color: var(--sipadu-navy-border);
+}
+
+.sipadu-app .sipadu-avatar-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--sipadu-navy) 0%, var(--sipadu-navy-hover) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(15, 41, 66, 0.2);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-avatar-badge-lg {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.sipadu-app .sipadu-user-name {
+    font-size: 0.835rem;
+    font-weight: 600;
+    color: var(--sipadu-text);
+}
+
+.sipadu-app .sipadu-user-role {
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: var(--sipadu-muted);
+}
+
+.sipadu-app .sipadu-user-caret {
+    font-size: 0.72rem;
+    color: var(--sipadu-muted);
+}
+
+.sipadu-app .sipadu-user-dropdown {
+    min-width: 272px;
+    border: 1px solid var(--sipadu-border);
+    border-radius: var(--sipadu-radius);
+    box-shadow: var(--sipadu-shadow-md);
+    padding: 0;
+    overflow: hidden;
+    margin-top: 0.55rem;
+}
+
+.sipadu-app .sipadu-user-dropdown-header {
+    padding: 1rem;
+    background-color: var(--sipadu-surface-subtle);
+}
+
+.sipadu-app .sipadu-user-since {
+    font-size: 0.72rem;
+    color: var(--sipadu-muted);
+}
+
+/* Command Palette alignment with SIPADU Navy */
+.sipadu-app .adminlte-cmdk__dialog {
+    border: 1px solid var(--sipadu-border);
+    border-radius: var(--sipadu-radius);
+    box-shadow: var(--sipadu-shadow-md);
+}
+
+.sipadu-app .adminlte-cmdk__results .list-group-item.active {
+    background-color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy);
+    color: #ffffff;
+}
+
+/* Footer */
+.sipadu-app .app-footer.sipadu-footer {
+    background-color: var(--sipadu-surface) !important;
+    border-top: 1px solid var(--sipadu-border);
+    color: var(--sipadu-muted);
+    font-size: 0.8125rem;
+    padding: 0.9rem 1.25rem;
+}
+
+/* ==========================================================================
+   Core Design System Surfaces & Controls
+   ========================================================================== */
+.sipadu-app .card {
+    background-color: var(--sipadu-surface);
+    border: 1px solid var(--sipadu-border);
+    border-radius: var(--sipadu-radius);
+    box-shadow: var(--sipadu-shadow-xs);
+}
+
+.sipadu-app .card-header {
+    background-color: var(--sipadu-surface);
+    border-bottom: 1px solid var(--sipadu-border);
+    padding: 0.85rem 1.15rem;
+    border-top-left-radius: var(--sipadu-radius);
+    border-top-right-radius: var(--sipadu-radius);
+}
+
+.sipadu-app .card-body {
+    padding: 1.1rem 1.15rem;
+}
+
+.sipadu-app .card-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--sipadu-navy);
+    letter-spacing: -0.01em;
+    margin-bottom: 0;
+}
+
+.sipadu-app .card-footer {
+    background-color: var(--sipadu-surface-subtle);
+    border-top: 1px solid var(--sipadu-border);
+    padding: 0.8rem 1.15rem;
+}
+
+/* Buttons */
+.sipadu-app .btn {
+    font-weight: 600;
+    border-radius: var(--sipadu-radius-sm);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sipadu-app .btn-primary {
+    background-color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy);
+    color: #ffffff;
+}
+
+.sipadu-app .btn-primary:hover,
+.sipadu-app .btn-primary:focus-visible,
+.sipadu-app .btn-primary:active {
+    background-color: var(--sipadu-navy-hover);
+    border-color: var(--sipadu-navy-hover);
+    color: #ffffff;
+}
+
+.sipadu-app .btn-outline-primary {
+    color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy-border);
+    background-color: var(--sipadu-surface);
+}
+
+.sipadu-app .btn-outline-primary:hover,
+.sipadu-app .btn-outline-primary:focus-visible {
+    background-color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy);
+    color: #ffffff;
+}
+
+/* Form controls */
+.sipadu-app .form-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sipadu-text-secondary);
+}
+
+.sipadu-app .form-control,
+.sipadu-app .form-select {
+    border-color: var(--sipadu-border-strong);
+    border-radius: var(--sipadu-radius-sm);
+    font-size: 0.9rem;
+    color: var(--sipadu-text);
+}
+
+.sipadu-app .form-control:focus,
+.sipadu-app .form-select:focus {
+    border-color: var(--sipadu-navy);
+    box-shadow: 0 0 0 0.2rem rgba(15, 41, 66, 0.13);
+}
+
+/* Soft Navy Badges */
+.badge-sipadu-soft {
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    font-weight: 600;
+    border: 1px solid var(--sipadu-navy-border);
+}
+
+/* Tables */
+.sipadu-app .table > thead.sipadu-thead th,
+.sipadu-app .table > thead.bg-primary th {
+    --bs-table-bg: var(--sipadu-navy);
+    --bs-table-color: #ffffff;
+    background-color: var(--sipadu-navy);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.84rem;
+    border-color: var(--sipadu-navy);
+}
+
+/* Pagination alignment with Navy theme */
+.sipadu-app .pagination .page-link {
+    color: var(--sipadu-navy);
+    border-color: var(--sipadu-border);
+}
+
+.sipadu-app .pagination .page-link:hover {
+    background-color: var(--sipadu-navy-soft);
+    border-color: var(--sipadu-navy-border);
+    color: var(--sipadu-navy);
+}
+
+.sipadu-app .pagination .page-item.active .page-link {
+    background-color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy);
+    color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    .sipadu-app .app-content-header {
+        padding: 1rem 0.75rem 0.75rem;
+    }
+
+    .sipadu-app .app-content {
+        padding: 0 0.75rem 1.25rem;
+    }
+
+    .sipadu-app .app-footer.sipadu-footer {
+        padding: 0.85rem 1rem;
+    }
+}
+
+/* ==========================================================================
+   Dashboard Components (Phase 3 Refinement)
+   ========================================================================== */
+.sipadu-app .sipadu-page-header {
+    padding: 0.15rem 0;
+}
+
+.sipadu-app .sipadu-header-btn {
+    padding: 0.425rem 0.875rem;
+    font-weight: 600;
+    border-radius: var(--sipadu-radius-sm);
+    background-color: var(--sipadu-surface);
+}
+
+.sipadu-app .sipadu-kpi-card {
+    border-top: 3px solid var(--sipadu-navy);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sipadu-app .sipadu-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sipadu-shadow-sm);
+}
+
+.sipadu-app .sipadu-kpi-card .card-body {
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.sipadu-app .sipadu-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sipadu-muted);
+    margin-bottom: 0.2rem;
+}
+
+.sipadu-app .sipadu-kpi-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sipadu-navy);
+    letter-spacing: -0.02em;
+}
+
+.sipadu-app .sipadu-kpi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    border: 1px solid var(--sipadu-navy-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-kpi-meta {
+    padding-top: 0.55rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.sipadu-app .sipadu-kpi-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sipadu-navy);
+    text-decoration: none;
+}
+
+.sipadu-app .sipadu-kpi-link:hover {
+    color: var(--sipadu-navy-hover);
+    text-decoration: underline;
+}
+
+.sipadu-app .sipadu-kpi-note {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.775rem;
+    color: var(--sipadu-muted);
+}
+
+.sipadu-app .sipadu-clean-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--sipadu-border);
+    padding: 0.65rem 1rem;
+}
+
+.sipadu-app .sipadu-clean-table tbody td {
+    padding: 0.7rem 1rem;
+    border-color: #f1f5f9;
+}
+
+.sipadu-app .sipadu-meta-sub {
+    font-size: 0.74rem;
+}
+
+.sipadu-app .sipadu-empty-state {
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem 1rem;
+}
+
+.sipadu-app .sipadu-empty-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.sipadu-app .sipadu-empty-desc {
+    font-size: 0.78rem;
+    max-width: 300px;
+    margin-top: 0.25rem;
+}
+
+.sipadu-app .sipadu-activity-item {
+    padding: 0.7rem 1.1rem;
+    border-color: #f1f5f9;
+}
+
+.sipadu-app .sipadu-log-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.16rem 0.5rem;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+}
+
+.sipadu-app .sipadu-log-badge-create {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.sipadu-app .sipadu-log-badge-update {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.sipadu-app .sipadu-log-badge-delete {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.sipadu-app .sipadu-log-badge-download {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.sipadu-app .sipadu-log-badge-default {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+@media (max-width: 575.98px) {
+    .sipadu-app .sipadu-header-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .sipadu-app .sipadu-kpi-value {
+        font-size: 1.38rem;
+    }
+}
+
+/* ==========================================================================
+   CRUD Documents & Categories Components (Phase 4)
+   ========================================================================== */
+.sipadu-app .sipadu-header-cta {
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    border-radius: var(--sipadu-radius-sm);
+}
+
+.sipadu-app .sipadu-filter-card .card-body {
+    padding: 0.95rem 1.1rem;
+}
+
+.sipadu-app .sipadu-table-link:hover {
+    color: var(--sipadu-navy) !important;
+    text-decoration: underline !important;
+}
+
+.sipadu-app .sipadu-year-badge {
+    background-color: #f8fafc;
+    color: var(--sipadu-navy);
+    border: 1px solid var(--sipadu-border);
+    font-weight: 600;
+}
+
+.sipadu-app .sipadu-category-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Soft Action Buttons in Tables */
+.sipadu-app .sipadu-action-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.sipadu-app .sipadu-action-view {
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    border-color: var(--sipadu-navy-border);
+}
+
+.sipadu-app .sipadu-action-view:hover {
+    background-color: var(--sipadu-navy);
+    color: #ffffff;
+}
+
+.sipadu-app .sipadu-action-edit {
+    background-color: #fef3c7;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.sipadu-app .sipadu-action-edit:hover {
+    background-color: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+}
+
+.sipadu-app .sipadu-action-delete {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.sipadu-app .sipadu-action-delete:hover:not(:disabled) {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+.sipadu-app .sipadu-action-btn:disabled,
+.sipadu-app .sipadu-action-btn.disabled {
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.sipadu-app .sipadu-count-link {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sipadu-app .sipadu-count-link:hover {
+    background-color: var(--sipadu-navy);
+    color: #ffffff;
+    border-color: var(--sipadu-navy);
+}
+
+/* PDF Dropzone & Current File Box */
+.sipadu-app .sipadu-dropzone {
+    position: relative;
+    border: 1.5px dashed #94a3b8;
+    border-radius: var(--sipadu-radius);
+    background-color: #f8fafc;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sipadu-app .sipadu-dropzone:hover,
+.sipadu-app .sipadu-dropzone.is-dragover {
+    border-color: var(--sipadu-navy);
+    background-color: var(--sipadu-navy-soft);
+}
+
+.sipadu-app .sipadu-dropzone.is-invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.sipadu-app .sipadu-dropzone-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.sipadu-app .sipadu-dropzone-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--sipadu-navy);
+    border: 1px solid var(--sipadu-navy-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.sipadu-app .sipadu-file-preview,
+.sipadu-app .sipadu-current-file {
+    background-color: #f8fafc;
+    border: 1px solid var(--sipadu-border);
+    border-radius: var(--sipadu-radius-sm);
+    padding: 0.75rem 0.9rem;
+}
+
+/* Document Detail Metadata & PDF Viewer */
+.sipadu-app .sipadu-meta-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sipadu-muted);
+    margin-bottom: 0.2rem;
+}
+
+.sipadu-app .sipadu-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.sipadu-app .sipadu-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.85rem;
+}
+
+.sipadu-app .sipadu-meta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.sipadu-app .sipadu-meta-row dt {
+    font-weight: 600;
+    color: var(--sipadu-muted);
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.sipadu-app .sipadu-meta-row dd {
+    color: var(--sipadu-text);
+    text-align: right;
+    margin: 0;
+}
+
+.sipadu-app .sipadu-meta-row-block {
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sipadu-app .sipadu-meta-row-block dd {
+    text-align: left;
+    line-height: 1.5;
+}
+
+.sipadu-app .sipadu-pdf-viewer-wrap {
+    background-color: #e2e8f0;
+    border-bottom-left-radius: var(--sipadu-radius);
+    border-bottom-right-radius: var(--sipadu-radius);
+    overflow: hidden;
+}
+
+.sipadu-app .sipadu-pdf-frame {
+    width: 100%;
+    height: 680px;
+    border: none;
+    display: block;
+    background-color: #ffffff;
+}
+
+.sipadu-app .sipadu-modal-content {
+    border: 1px solid var(--sipadu-border);
+    border-radius: var(--sipadu-radius);
+    box-shadow: 0 20px 45px rgba(15, 41, 66, 0.16);
+}
+
+@media (max-width: 991.98px) {
+    .sipadu-app .sipadu-pdf-frame {
+        height: 520px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sipadu-app .sipadu-header-cta {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .sipadu-app .sipadu-pdf-frame {
+        height: 440px;
+    }
+}
+
+/* ==========================================================================
+   Reports & Activity Logs Components + Print Layout (Phase 5)
+   ========================================================================== */
+.sipadu-app .sipadu-user-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--sipadu-navy-soft);
+    color: var(--sipadu-navy);
+    border: 1px solid var(--sipadu-navy-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.sipadu-app .sipadu-print-kop {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sipadu-app .sipadu-print-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.sipadu-app .sipadu-print-kop-text {
+    flex: 1;
+    text-align: center;
+    padding-right: 58px;
+}
+
+.sipadu-app .sipadu-print-gov {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #334155;
+}
+
+.sipadu-app .sipadu-print-agency {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.sipadu-app .sipadu-print-unit {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.sipadu-app .sipadu-print-divider {
+    border-top: 2.5px solid #0f2942;
+    border-bottom: 1px solid #0f2942;
+    height: 3px;
+    margin-top: 6px;
+}
+
+.sipadu-app .sipadu-print-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f2942;
+}
+
+.sipadu-app .sipadu-print-subtitle {
+    font-size: 9.5pt;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.sipadu-app .sipadu-print-footer {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 8px;
+    text-align: right;
+    font-size: 8.5pt;
+    color: #475569;
+}
+
+/* ==========================================================================
+   Multi-Format Document Badges & Non-PDF Preview Panel
+   ========================================================================== */
+.sipadu-app .sipadu-file-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+}
+
+.sipadu-app .sipadu-file-badge-pdf {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+.sipadu-app .sipadu-file-badge-excel {
+    background-color: #ecfdf5;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.sipadu-app .sipadu-file-badge-word {
+    background-color: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+.sipadu-app .sipadu-nonpdf-preview {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background-color: #f8fafc;
+    border-bottom-left-radius: var(--sipadu-radius);
+    border-bottom-right-radius: var(--sipadu-radius);
+}
+
+.sipadu-app .sipadu-nonpdf-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background-color: #ffffff;
+    border: 1px solid var(--sipadu-border);
+    box-shadow: var(--sipadu-shadow-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+}
+
+/* ==========================================================================
+   Reports Page Layout, Table Density & Pagination Refinement
+   ========================================================================== */
+.sipadu-app .sipadu-report-page .sipadu-report-section {
+    margin-bottom: 0.875rem;
+}
+
+.sipadu-app .sipadu-report-header {
+    padding: 0.1rem 0;
+}
+
+.sipadu-app .sipadu-report-page .sipadu-kpi-card .card-body {
+    padding: 0.8rem 1rem;
+    gap: 0.45rem;
+}
+
+.sipadu-app .sipadu-report-page .sipadu-kpi-label {
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+}
+
+.sipadu-app .sipadu-report-page .sipadu-kpi-value {
+    font-size: 1.4rem;
+}
+
+.sipadu-app .sipadu-report-page .sipadu-kpi-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+}
+
+.sipadu-app .sipadu-report-page .sipadu-kpi-meta {
+    padding-top: 0.45rem;
+}
+
+.sipadu-app .sipadu-report-filter .card-body {
+    padding: 0.85rem 1rem;
+}
+
+.sipadu-app .sipadu-report-filter .form-select {
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+    font-size: 0.875rem;
+}
+
+.sipadu-app .sipadu-report-filter-actions .btn {
+    padding: 0.42rem 0.9rem;
+    font-size: 0.875rem;
+}
+
+.sipadu-app .sipadu-report-table-card .card-header,
+.sipadu-app .sipadu-report-recap-card .card-header {
+    padding: 0.7rem 1rem;
+}
+
+.sipadu-app .sipadu-report-table thead th {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.sipadu-app .sipadu-report-table tbody td {
+    padding: 0.48rem 0.85rem;
+    line-height: 1.35;
+    vertical-align: middle;
+}
+
+.sipadu-app .sipadu-report-table tbody tr:last-child td,
+.sipadu-app .sipadu-recap-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.sipadu-app .sipadu-report-table .col-no,
+.sipadu-app .sipadu-recap-table .col-no {
+    width: 52px;
+    min-width: 52px;
+}
+
+.sipadu-app .sipadu-report-table .col-doc-number {
+    width: 170px;
+    min-width: 145px;
+    max-width: 185px;
+}
+
+.sipadu-app .sipadu-report-doc-number {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sipadu-app .sipadu-report-table .col-doc-title {
+    min-width: 240px;
+}
+
+.sipadu-app .sipadu-report-doc-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--sipadu-text);
+    line-height: 1.32;
+}
+
+.sipadu-app .sipadu-report-doc-meta {
+    margin-top: 0.2rem;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.25;
+}
+
+.sipadu-app .sipadu-report-table .sipadu-file-badge {
+    padding: 0.1rem 0.38rem;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-report-filename {
+    display: inline-block;
+    max-width: 300px;
+}
+
+.sipadu-app .sipadu-report-table .col-category {
+    width: 170px;
+    min-width: 145px;
+    max-width: 185px;
+}
+
+.sipadu-app .sipadu-report-category-badge {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.24rem 0.55rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 6px;
+}
+
+.sipadu-app .sipadu-report-table .col-date {
+    width: 120px;
+    min-width: 112px;
+}
+
+.sipadu-app .sipadu-report-table .col-year {
+    width: 84px;
+    min-width: 78px;
+}
+
+.sipadu-app .sipadu-report-year-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    padding: 0.24rem 0.5rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 6px;
+}
+
+.sipadu-app .sipadu-recap-table thead th {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.sipadu-app .sipadu-recap-table tbody td {
+    padding: 0.38rem 0.85rem;
+    line-height: 1.3;
+    vertical-align: middle;
+}
+
+.sipadu-app .sipadu-recap-table .col-count {
+    width: 176px;
+    min-width: 136px;
+}
+
+.sipadu-app .sipadu-recap-table .sipadu-category-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.sipadu-app .sipadu-recap-name {
+    font-size: 0.865rem;
+    font-weight: 600;
+    color: var(--sipadu-text);
+    line-height: 1.3;
+}
+
+.sipadu-app .sipadu-recap-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 6px;
+}
+
+.sipadu-app .sipadu-report-table-card .card-footer.sipadu-report-pagination-footer {
+    background-color: var(--sipadu-surface-subtle);
+    border-top: 1px solid var(--sipadu-border);
+    padding: 0.65rem 1rem;
+    margin: 0;
+    border-bottom-left-radius: var(--sipadu-radius);
+    border-bottom-right-radius: var(--sipadu-radius);
+}
+
+.sipadu-app .sipadu-report-pagination-footer .pagination {
+    margin-bottom: 0;
+}
+
+.sipadu-app .sipadu-report-pagination-footer .page-link {
+    min-width: 31px;
+    text-align: center;
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.55rem;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    .sipadu-app .sipadu-report-page .sipadu-report-section {
+        margin-bottom: 0.75rem;
+    }
+
+    .sipadu-app .sipadu-report-filter-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .sipadu-app .sipadu-report-filename {
+        max-width: 185px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sipadu-app .sipadu-report-actions {
+        width: 100%;
+    }
+
+    .sipadu-app .sipadu-report-actions .sipadu-header-cta {
+        width: auto;
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ==========================================================================
+   Data Dokumen Page Table Density, Truncation, Actions & Pagination
+   ========================================================================== */
+.sipadu-app .sipadu-documents-filter .card-body {
+    padding: 0.85rem 1rem;
+}
+
+.sipadu-app .sipadu-documents-filter .form-control,
+.sipadu-app .sipadu-documents-filter .form-select,
+.sipadu-app .sipadu-documents-filter .input-group-text {
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+    font-size: 0.875rem;
+}
+
+.sipadu-app .sipadu-documents-filter-actions .btn {
+    padding: 0.42rem 0.9rem;
+    font-size: 0.875rem;
+}
+
+.sipadu-app .sipadu-documents-card .card-header {
+    padding: 0.72rem 1rem;
+}
+
+.sipadu-app .sipadu-documents-card .table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.sipadu-app .sipadu-documents-table thead th {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.71rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.sipadu-app .sipadu-documents-table tbody td {
+    padding: 0.48rem 0.85rem;
+    line-height: 1.35;
+    vertical-align: middle;
+}
+
+.sipadu-app .sipadu-documents-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.sipadu-app .sipadu-documents-table .col-no {
+    width: 52px;
+    min-width: 52px;
+}
+
+.sipadu-app .sipadu-documents-table .col-doc-number {
+    width: 165px;
+    min-width: 140px;
+    max-width: 185px;
+}
+
+.sipadu-app .sipadu-doc-number {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sipadu-app .sipadu-documents-table .col-doc-title {
+    min-width: 260px;
+    max-width: 420px;
+}
+
+.sipadu-app .sipadu-doc-title-link {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.875rem; Replace All
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--sipadu-text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.sipadu-app .sipadu-doc-file-meta {
+    margin-top: 0.2rem;
+    gap: 0.35rem;
+    font-size: 0.715rem;
+    line-height: 1.25;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.sipadu-app .sipadu-documents-table .sipadu-file-badge {
+    padding: 0.1rem 0.36rem;
+    font-size: 0.63rem;
+    line-height: 1.2;
+}
+
+.sipadu-app .sipadu-doc-filename {
+    display: inline-block;
+    min-width: 0;
+    max-width: 250px;
+}
+
+.sipadu-app .sipadu-documents-table .col-category {
+    width: 165px;
+    min-width: 140px;
+    max-width: 185px;
+}
+
+.sipadu-app .sipadu-doc-category-badge {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.24rem 0.55rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 6px;
+}
+
+.sipadu-app .sipadu-documents-table .col-date {
+    width: 118px;
+    min-width: 110px;
+}
+
+.sipadu-app .sipadu-documents-table .col-year {
+    width: 84px;
+    min-width: 78px;
+}
+
+.sipadu-app .sipadu-doc-year-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    padding: 0.24rem 0.5rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 6px;
+}
+
+.sipadu-app .sipadu-documents-table .col-actions {
+    width: 124px;
+    min-width: 124px;
+}
+
+.sipadu-app .sipadu-doc-actions-group {
+    gap: 0.35rem;
+}
+
+.sipadu-app .sipadu-documents-table .sipadu-action-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.sipadu-app .sipadu-documents-card .card-footer.sipadu-documents-pagination-footer {
+    background-color: var(--sipadu-surface-subtle);
+    border-top: 1px solid var(--sipadu-border);
+    padding: 0.65rem 1rem;
+    margin: 0;
+    border-bottom-left-radius: var(--sipadu-radius);
+    border-bottom-right-radius: var(--sipadu-radius);
+}
+
+.sipadu-app .sipadu-documents-pagination-footer .pagination {
+    margin-bottom: 0;
+}
+
+.sipadu-app .sipadu-documents-pagination-footer .page-link {
+    min-width: 31px;
+    text-align: center;
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.55rem;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    .sipadu-app .sipadu-documents-filter-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .sipadu-app .sipadu-doc-filename {
+        max-width: 165px;
+    }
+}
+
+/* AdminLTE 4 Print Rules */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 14mm;
+    }
+
+    .app-sidebar,
+    .app-header,
+    .app-footer,
+    .app-content-header,
+    .no-print,
+    .pagination {
+        display: none !important;
+    }
+
+    html,
+    body,
+    .app-wrapper,
+    .app-main,
+    .app-content,
+    .container-fluid {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        min-height: 0 !important;
+    }
+
+    .sipadu-report-summary {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        margin: 0 -6px 10px -6px !important;
+    }
+
+    .sipadu-report-summary > [class*="col-"] {
+        width: 33.333% !important;
+        max-width: 33.333% !important;
+        flex: 0 0 33.333% !important;
+        padding: 0 6px !important;
+    }
+
+    .sipadu-kpi-card {
+        border: 1px solid #cbd5e1 !important;
+        border-top: 2.5px solid #0f2942 !important;
+        box-shadow: none !important;
+    }
+
+    .sipadu-kpi-icon,
+    .sipadu-kpi-meta {
+        display: none !important;
+    }
+
+    .card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px !important;
+        break-inside: auto !important;
+    }
+
+    .card-header {
+        background-color: #f8fafc !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        padding: 6px 10px !important;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.8pt !important;
+    }
+
+    thead {
+        display: table-header-group !important;
+    }
+
+    tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 5px 7px !important;
+    }
+
+    thead th {
+        background: #f1f5f9 !important;
+        color: #0f2942 !important;
+    }
+}
