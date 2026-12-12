@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 use ZipArchive;
 
 class DocumentController extends Controller
@@ -101,45 +103,55 @@ class DocumentController extends Controller
     // Menyimpan dokumen
     public function store(Request $request)
     {
-        $validated = $request->validate(
-            $this->documentValidationRules(isRequired: true),
-            $this->documentValidationMessages()
-        );
+    $validated = $request->validate(
+        $this->documentValidationRules(isRequired: true),
+        $this->documentValidationMessages()
+    );
 
-        $file = $request->file('file');
-        $filePath = $this->storeUploadedDocument($file);
+    $file = $request->file('file');
+    $filePath = $this->storeUploadedDocument($file);
 
-        if (! $filePath) {
-            return back()
-                ->withInput()
-                ->with('error', 'Gagal menyimpan file dokumen.');
-        }
-
-        $document = Document::create([
-            'title' => $validated['title'],
-            'category_id' => $validated['category_id'],
-            'uploaded_by' => Auth::id(),
-            'document_number' => $validated['document_number'] ?? null,
-            'document_date' => $validated['document_date'],
-            'year' => date('Y', strtotime($validated['document_date'])),
-            'description' => $validated['description'] ?? null,
-            'file_path' => $filePath,
-            'original_filename' => $file->getClientOriginalName(),
-            'file_size' => $file->getSize(),
-        ]);
-
-        // Catat aktivitas penambahan dokumen
-        $this->logActivity(
-            'CREATE',
-            'Menambahkan dokumen: ' . $document->title,
-            $document
-        );
-
-        return redirect()
-            ->route('documents.index')
-            ->with('success', 'Dokumen berhasil ditambahkan!');
+    if (! $filePath) {
+        return back()
+            ->withInput()
+            ->with('error', 'Gagal menyimpan file dokumen.');
     }
 
+    try {
+        DB::transaction(function () use ($validated, $file, $filePath) {
+            $document = Document::create([
+                'title' => $validated['title'],
+                'category_id' => $validated['category_id'],
+                'uploaded_by' => Auth::id(),
+                'document_number' => $validated['document_number'] ?? null,
+                'document_date' => $validated['document_date'],
+                'year' => date('Y', strtotime($validated['document_date'])),
+                'description' => $validated['description'] ?? null,
+                'file_path' => $filePath,
+                'original_filename' => $file->getClientOriginalName(),
+                'file_size' => $file->getSize(),
+            ]);
+
+            $this->logActivity(
+                'CREATE',
+                'Menambahkan dokumen: ' . $document->title,
+                $document
+            );
+        });
+    } catch (Throwable $exception) {
+        Storage::disk('local')->delete($filePath);
+
+        report($exception);
+
+        return back()
+            ->withInput()
+            ->with('error', 'Gagal menyimpan data dokumen. Silakan coba kembali.');
+    }
+
+    return redirect()
+        ->route('documents.index')
+        ->with('success', 'Dokumen berhasil ditambahkan!');
+}
     // Menampilkan detail dokumen
     public function show(string $id)
     {
@@ -154,7 +166,7 @@ class DocumentController extends Controller
     {
         $document = Document::findOrFail($id);
 
-        if (! Storage::disk('public')->exists($document->file_path)) {
+        if (! Storage::disk('local')->exists($document->file_path)) {
             abort(404, 'File dokumen tidak ditemukan.');
         }
 
@@ -162,7 +174,7 @@ class DocumentController extends Controller
             return $this->download($id);
         }
 
-        $path = Storage::disk('public')->path($document->file_path);
+        $path = Storage::disk('local')->path($document->file_path);
 
         return response()->file($path, [
             'Content-Type' => 'application/pdf',
@@ -175,7 +187,7 @@ class DocumentController extends Controller
     {
         $document = Document::findOrFail($id);
 
-        if (! Storage::disk('public')->exists($document->file_path)) {
+        if (! Storage::disk('local')->exists($document->file_path)) {
             abort(404, 'File dokumen tidak ditemukan.');
         }
 
@@ -187,7 +199,7 @@ class DocumentController extends Controller
         );
 
         /** @var FilesystemAdapter $disk */
-        $disk = Storage::disk('public');
+        $disk = Storage::disk('local');
 
         return $disk->download(
             $document->file_path,
@@ -210,91 +222,143 @@ class DocumentController extends Controller
     // Memperbarui dokumen
     public function update(Request $request, string $id)
     {
-        $document = Document::findOrFail($id);
+    $document = Document::findOrFail($id);
 
-        $validated = $request->validate(
-            $this->documentValidationRules(isRequired: false),
-            $this->documentValidationMessages()
-        );
+    $validated = $request->validate(
+        $this->documentValidationRules(isRequired: false),
+        $this->documentValidationMessages()
+    );
 
-        // Menyiapkan data yang akan diperbarui
-        $data = [
-            'title' => $validated['title'],
-            'category_id' => $validated['category_id'],
-            'document_number' => $validated['document_number'] ?? null,
-            'document_date' => $validated['document_date'],
-            'year' => date('Y', strtotime($validated['document_date'])),
-            'description' => $validated['description'] ?? null,
-        ];
+    $data = [
+        'title' => $validated['title'],
+        'category_id' => $validated['category_id'],
+        'document_number' => $validated['document_number'] ?? null,
+        'document_date' => $validated['document_date'],
+        'year' => date('Y', strtotime($validated['document_date'])),
+        'description' => $validated['description'] ?? null,
+    ];
 
-        // Jika pegawai mengunggah file dokumen baru
-        if ($request->hasFile('file')) {
-            $file = $request->file('file');
-            $newFilePath = $this->storeUploadedDocument($file);
+    $newFilePath = null;
+    $oldFilePath = $document->file_path;
 
-            if (! $newFilePath) {
-                return back()
-                    ->withInput()
-                    ->with('error', 'Gagal mengunggah file dokumen baru.');
-            }
+    if ($request->hasFile('file')) {
+        $file = $request->file('file');
+        $newFilePath = $this->storeUploadedDocument($file);
 
-            $oldFilePath = $document->file_path;
-
-            $data['file_path'] = $newFilePath;
-            $data['original_filename'] = $file->getClientOriginalName();
-            $data['file_size'] = $file->getSize();
-
-            // Simpan perubahan database terlebih dahulu
-            $document->update($data);
-
-            // Hapus file lama setelah update berhasil
-            if ($oldFilePath) {
-                Storage::disk('public')->delete($oldFilePath);
-            }
-        } else {
-            // Jika tidak mengganti file, pertahankan file lama
-            $document->update($data);
+        if (! $newFilePath) {
+            return back()
+                ->withInput()
+                ->with('error', 'Gagal mengunggah file dokumen baru.');
         }
 
-        // Catat aktivitas pembaruan dokumen
-        $this->logActivity(
-            'UPDATE',
-            'Memperbarui dokumen: ' . $document->title,
-            $document
-        );
-
-        return redirect()
-            ->route('documents.index')
-            ->with('success', 'Dokumen berhasil diperbarui!');
+        $data['file_path'] = $newFilePath;
+        $data['original_filename'] = $file->getClientOriginalName();
+        $data['file_size'] = $file->getSize();
     }
 
+    try {
+        DB::transaction(function () use ($document, $data) {
+            $document->update($data);
+
+            $this->logActivity(
+                'UPDATE',
+                'Memperbarui dokumen: ' . $document->title,
+                $document
+            );
+        });
+    } catch (Throwable $exception) {
+        if ($newFilePath) {
+            Storage::disk('local')->delete($newFilePath);
+        }
+
+        report($exception);
+
+        return back()
+            ->withInput()
+            ->with('error', 'Gagal memperbarui dokumen. Silakan coba kembali.');
+    }
+
+    // Hapus file lama hanya setelah transaksi database berhasil.
+    if ($newFilePath && $oldFilePath && $oldFilePath !== $newFilePath) {
+        Storage::disk('local')->delete($oldFilePath);
+    }
+
+    return redirect()
+        ->route('documents.index')
+        ->with('success', 'Dokumen berhasil diperbarui!');
+}
     // Menghapus dokumen
     public function destroy(string $id)
     {
-        $document = Document::findOrFail($id);
+    $document = Document::findOrFail($id);
+    $filePath = $document->file_path;
 
-        // Simpan lokasi file dokumen
-        $filePath = $document->file_path;
+    $disk = Storage::disk('local');
+    $quarantinePath = null;
 
-        // Catat aktivitas penghapusan dokumen
-        $this->logActivity(
-            'DELETE',
-            'Menghapus dokumen: ' . $document->title,
-            $document
-        );
+    // Pindahkan file ke karantina sebelum menghapus data database.
+    if ($filePath && $disk->exists($filePath)) {
+        $quarantinePath = 'deleted-documents/'
+            . bin2hex(random_bytes(16))
+            . '-'
+            . basename($filePath);
 
-        // Hapus data dari database
-        $document->delete();
+        if (! $disk->move($filePath, $quarantinePath)) {
+            return back()->with(
+                'error',
+                'File gagal dipindahkan. Dokumen tidak jadi dihapus.'
+            );
+        }
+    }
 
-        // Hapus file dokumen dari penyimpanan
-        if ($filePath) {
-            Storage::disk('public')->delete($filePath);
+    try {
+        DB::transaction(function () use ($document) {
+            $this->logActivity(
+                'DELETE',
+                'Menghapus dokumen: ' . $document->title,
+                $document
+            );
+
+            $document->delete();
+        });
+    } catch (Throwable $exception) {
+        // Jika database gagal, coba kembalikan file.
+        if (
+            $quarantinePath &&
+            $disk->exists($quarantinePath)
+        ) {
+            if (! $disk->move($quarantinePath, $filePath)) {
+                report(new \RuntimeException(
+                    'Gagal mengembalikan file setelah transaksi penghapusan gagal: '
+                    . $quarantinePath
+                ));
+            }
         }
 
-        return redirect()
-            ->route('documents.index')
-            ->with('success', 'Dokumen berhasil dihapus!');
+        report($exception);
+
+        return back()->with(
+            'error',
+            'Gagal menghapus data dokumen. Silakan coba kembali.'
+        );
     }
+
+    // Database berhasil. Hapus file dari karantina.
+    if (
+        $quarantinePath &&
+        $disk->exists($quarantinePath) &&
+        ! $disk->delete($quarantinePath)
+    ) {
+        report(new \RuntimeException(
+            'File berada di karantina tetapi gagal dihapus: '
+            . $quarantinePath
+        ));
+    }
+
+    return redirect()
+        ->route('documents.index')
+        ->with('success', 'Dokumen berhasil dihapus!');
+}
 
     /**
      * Aturan validasi dokumen untuk store dan update.
@@ -409,7 +473,7 @@ class DocumentController extends Controller
         $extension = strtolower($file->getClientOriginalExtension());
         $filename = pathinfo($file->hashName(), PATHINFO_FILENAME) . '.' . $extension;
 
-        return $file->storeAs('documents', $filename, 'public');
+        return $file->storeAs('documents', $filename, 'local');
     }
 
     // Mencatat aktivitas pengguna
