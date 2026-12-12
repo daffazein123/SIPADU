@@ -1,8 +1,16 @@
+
+# Logs and system files
 *.log
 .DS_Store
+Thumbs.db
+
+# Environment and secrets
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+/auth.json
+
+# IDE and editor files
 .phpactor.json
 .phpunit.result.cache
 /.codex
@@ -12,42 +20,32 @@
 /.phpunit.cache
 /.vscode
 /.zed
-/auth.json
+/vendor/_ide_helper.php
+_ide_helper.php
+
+# Laravel and local development
+/Homestead.json
+/Homestead.yaml
 /node_modules
+/vendor/
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
-_ide_helper.php
-Homestead.json
-Homestead.yaml
-Thumbs.db
-
-# Environment files
-.env.*
-!.env.example
 
 # Uploaded documents - SIPADU
 /storage/app/public/*
 !/storage/app/public/.gitignore
+/storage/app/private/*
+!/storage/app/private/.gitignore
 
-# Local database files
+# Local databases and backups
 /database/*.sqlite
 /database/*.sqlite-*
-
-# Environment files
-.env.*
-!.env.example
-
-# Uploaded documents - SIPADU
-/storage/app/public/*
-!/storage/app/public/.gitignore
-
-# Local database files
-/database/*.sqlite
-/database/*.sqlite-*
-
+/database/*.sql
 /backups/
+
+# Temporary PHP diagnostics
+/public/php-check.php
