@@ -49,3 +49,5 @@ Thumbs.db
 # Local database files
 /database/*.sqlite
 /database/*.sqlite-*
+
+/backups/
